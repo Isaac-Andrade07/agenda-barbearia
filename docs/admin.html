@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do barbeiro · Navalha &amp; Cia</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E✂️%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="./"><span class="poste" aria-hidden="true"></span><span class="serif">Navalha <small>painel</small></span></a>
+    <nav class="nav">
+      <button class="btn btn-peq oculto" id="btn-sair">Sair</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN -->
+    <section id="tela-login" class="cartao modal" style="margin:3rem auto">
+      <h2 class="serif">Área do barbeiro</h2>
+      <p class="muted">Acesso restrito a administradores.</p>
+      <form id="form-login" novalidate>
+        <label for="l-email">E-mail</label>
+        <input id="l-email" type="email" autocomplete="username" required>
+        <label for="l-senha">Senha</label>
+        <input id="l-senha" type="password" autocomplete="current-password" required>
+        <div id="erro-login" class="aviso oculto"></div>
+        <div class="acoes"><button class="btn btn-ouro" type="submit" id="btn-login">Entrar</button></div>
+      </form>
+    </section>
+
+    <!-- PAINEL -->
+    <section id="tela-painel" class="oculto">
+      <div class="abas" role="tablist">
+        <button class="aba ativa" data-aba="agenda">📅 Agenda</button>
+        <button class="aba" data-aba="folgas">🌴 Folgas</button>
+        <button class="aba" data-aba="servicos">✂️ Serviços</button>
+        <button class="aba" data-aba="equipe">👥 Equipe</button>
+      </div>
+
+      <!-- Agenda do dia -->
+      <div id="aba-agenda" class="cartao">
+        <div class="titulo-secao">
+          <h2 id="titulo-dia">Agenda</h2>
+          <div class="acoes" style="margin:0">
+            <button class="btn btn-peq" id="dia-ant" aria-label="Dia anterior">←</button>
+            <input type="date" id="dia" style="width:auto">
+            <button class="btn btn-peq" id="dia-prox" aria-label="Próximo dia">→</button>
+            <button class="btn btn-peq" id="dia-hoje">Hoje</button>
+            <select id="filtro-prof" style="width:auto"><option value="">Todos</option></select>
+          </div>
+        </div>
+        <div id="numeros" class="numeros"></div>
+        <label style="display:flex;gap:.5rem;align-items:center;margin:0 0 .8rem"><input type="checkbox" id="ver-cancelados" style="width:auto"> mostrar cancelados</label>
+        <div id="lista-agenda" class="lista"></div>
+      </div>
+
+      <!-- Folgas / bloqueios -->
+      <div id="aba-folgas" class="cartao oculto">
+        <h2>Folgas e bloqueios</h2>
+        <p class="muted">Bloqueie um período em que o barbeiro não vai atender (consulta, férias, curso…). Os horários somem da agenda na hora.</p>
+        <form id="form-folga">
+          <div class="linha2">
+            <div><label for="f-prof">Barbeiro</label><select id="f-prof"></select></div>
+            <div><label for="f-motivo">Motivo (opcional)</label><input id="f-motivo" maxlength="120" placeholder="Ex.: consulta médica"></div>
+          </div>
+          <div class="linha2">
+            <div><label for="f-inicio">Início</label><input id="f-inicio" type="datetime-local" required></div>
+            <div><label for="f-fim">Fim</label><input id="f-fim" type="datetime-local" required></div>
+          </div>
+          <div class="acoes"><button class="btn btn-ouro" type="submit">Bloquear período</button></div>
+        </form>
+        <h3 style="margin-top:1.5rem">Próximos bloqueios</h3>
+        <div id="lista-folgas" class="lista"></div>
+      </div>
+
+      <!-- Serviços -->
+      <div id="aba-servicos" class="cartao oculto">
+        <h2>Serviços e preços</h2>
+        <div style="overflow-x:auto">
+          <table class="tabela">
+            <thead><tr><th>Serviço</th><th>Duração (min)</th><th>Preço (R$)</th><th>Ativo</th><th></th></tr></thead>
+            <tbody id="tabela-servicos"></tbody>
+          </table>
+        </div>
+        <h3 style="margin-top:1.5rem">Novo serviço</h3>
+        <form id="form-servico" class="linha2">
+          <div><label for="s-nome">Nome</label><input id="s-nome" required maxlength="80"></div>
+          <div class="linha2">
+            <div><label for="s-duracao">Duração (min)</label><input id="s-duracao" type="number" min="5" step="5" value="30" required></div>
+            <div><label for="s-preco">Preço (R$)</label><input id="s-preco" type="number" min="0" step="0.01" value="40" required></div>
+          </div>
+          <div class="acoes"><button class="btn btn-ouro" type="submit">Adicionar</button></div>
+        </form>
+      </div>
+
+      <!-- Equipe e expediente -->
+      <div id="aba-equipe" class="cartao oculto">
+        <h2>Equipe e expediente</h2>
+        <p class="muted">Defina os dias e horários de cada barbeiro. Use duas faixas no mesmo dia para a pausa do almoço.</p>
+        <div id="lista-equipe"></div>
+        <h3 style="margin-top:1.5rem">Novo barbeiro</h3>
+        <form id="form-prof" class="linha2">
+          <div><label for="pr-nome">Nome</label><input id="pr-nome" required maxlength="80"></div>
+          <div><label for="pr-bio">Especialidade (opcional)</label><input id="pr-bio" maxlength="200"></div>
+          <div class="acoes"><button class="btn btn-ouro" type="submit">Adicionar</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
