@@ -1,0 +1,1 @@
+"""API da Agenda Barbearia."""
