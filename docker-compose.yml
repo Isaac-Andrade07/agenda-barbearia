@@ -1,0 +1,33 @@
+# Sobe tudo com um comando:  docker compose up --build
+# API: http://localhost:8000/docs   ·   Site: abra docs/index.html (ou use a extensão Live Server)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: agenda
+      POSTGRES_PASSWORD: agenda
+      POSTGRES_DB: agenda
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agenda"]
+      interval: 3s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://agenda:agenda@db:5432/agenda
+      JWT_SECRET: dev-local-troque-em-producao-por-uma-chave-longa
+      ADMIN_EMAIL: admin@navalha.com
+      ADMIN_SENHA: Admin12345
+      CRIAR_DADOS_DEMO: "true"
+      CORS_ORIGENS: http://localhost:5500,http://127.0.0.1:5500,http://localhost:8080
+
+volumes:
+  dados:

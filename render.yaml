@@ -1,0 +1,20 @@
+# Deploy no Render (https://render.com): New + → Blueprint → escolha este repositório.
+services:
+  - type: web
+    name: agenda-barbearia-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /saude
+    envVars:
+      - key: DATABASE_URL
+        sync: false # cole a URL do PostgreSQL (ex.: Neon) no painel do Render
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_SENHA
+        sync: false
+      - key: CRIAR_DADOS_DEMO
+        value: "true"
+      - key: CORS_ORIGENS
+        value: https://isaac-andrade07.github.io
