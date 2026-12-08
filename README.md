@@ -1,4 +1,4 @@
-# ✂️ Agenda Barbearia: sistema de agendamento online
+# Agenda Barbearia: sistema de agendamento online
 
 [![CI](https://github.com/isaac-andrade07/agenda-barbearia/actions/workflows/ci.yml/badge.svg)](https://github.com/isaac-andrade07/agenda-barbearia/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
@@ -9,7 +9,7 @@
 Sistema completo de agendamento para barbearias. O cliente escolhe serviço, barbeiro e horário pelo site,
 e o dono da barbearia gerencia a agenda do dia, a equipe, os preços e as folgas por um painel.
 
-**🔗 Site:** https://isaac-andrade07.github.io/agenda-barbearia · **📖 API (Swagger):** veja a seção [Deploy](#-deploy)
+**Site:** https://isaac-andrade07.github.io/agenda-barbearia · **Documentação da API (Swagger):** https://agenda-barbearia-api-sbep.onrender.com/docs
 
 | Cliente agendando | Painel do barbeiro | Celular |
 |---|---|---|
@@ -139,7 +139,7 @@ confere se as migrações batem com os modelos (`alembic check`, upgrade e downg
 
 A lista completa, com exemplos, fica em `/docs` (Swagger), gerada automaticamente pelo FastAPI.
 
-## 🚀 Deploy
+## Deploy
 
 - **Site:** GitHub Pages servindo a pasta `docs/`.
 - **API:** Render (plano gratuito) usando o `Dockerfile` e o `render.yaml`. As migrações rodam sozinhas a cada deploy.
