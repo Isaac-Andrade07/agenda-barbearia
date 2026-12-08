@@ -1,6 +1,6 @@
 // Endereço da API. Em desenvolvimento: http://localhost:8000
-// Depois do deploy, troque pelo endereço público (ex.: https://agenda-barbearia-api.onrender.com).
+// Produção: API publicada no Render. Para rodar local, troque por http://localhost:8000
 window.CONFIG = {
-  API_URL: "http://localhost:8000",
+  API_URL: "https://agenda-barbearia-api-sbep.onrender.com",
   NOME_BARBEARIA: "Navalha & Cia",
 };
