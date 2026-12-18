@@ -3,61 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Navalha &amp; Cia · Agende seu horário</title>
-  <meta name="description" content="Agende seu corte online: escolha o serviço, o barbeiro e o horário.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E✂️%3C/text%3E%3C/svg%3E">
+  <title>Navalha &amp; Cia · Barbearia em Curitiba</title>
+  <meta name="description" content="Barbearia com horário marcado: escolha o serviço, o barbeiro e o horário online.">
+  <meta name="theme-color" content="#0c0f0e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%230c0f0e%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-family=%22Georgia,serif%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23c9a063%22%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="site">
   <header class="topo">
-    <a class="marca" href="./"><span class="poste" aria-hidden="true"></span><span class="serif">Navalha <small>&amp; Cia</small></span></a>
+    <a class="marca" href="./">
+      <span class="marca-nome">NAVALHA</span>
+      <span class="marca-sub">Barbearia &amp; Cia</span>
+    </a>
     <nav class="nav">
-      <button class="btn btn-fantasma btn-peq" data-ir="agendar">Agendar</button>
-      <button class="btn btn-fantasma btn-peq" data-ir="meus">Meus horários</button>
-      <button class="btn btn-peq" id="btn-conta">Entrar</button>
+      <button class="link-nav" data-ir="meus">Meus horários</button>
+      <button class="link-nav" id="btn-conta">Entrar</button>
+      <button class="btn btn-linha btn-peq" data-ir="agendar">Agendar horário</button>
     </nav>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <h1 class="serif">Seu horário, <em>sem fila</em> e sem ligação.</h1>
-      <p>Escolha o serviço, o barbeiro e o horário que cabe no seu dia. A confirmação é na hora.</p>
-    </section>
+  <section class="hero">
+    <div class="hero-fundo" aria-hidden="true"><span>N</span></div>
+    <div class="hero-conteudo">
+      <p class="etiqueta">Agendamento online · Curitiba</p>
+      <h1 class="serif">Barbearia de verdade, <em>com hora marcada.</em></h1>
+      <p class="hero-texto">Corte preciso, barba bem feita e nenhum minuto perdido na fila. Escolha o serviço, o barbeiro e o horário. A confirmação é na hora.</p>
+      <div class="hero-acoes">
+        <button class="btn btn-ouro btn-grande" data-ir="agendar">Agendar horário <span aria-hidden="true">→</span></button>
+        <button class="link-seta" data-ir="meus">Meus horários <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sobre claro">
+    <div class="container">
+      <p class="etiqueta escura">A barbearia</p>
+      <h2 class="serif titulo-grande">Serviço bem feito. <em>Sem perder tempo.</em></h2>
+      <div class="diferenciais">
+        <article><span>01</span><h3>Hora marcada</h3><p>Você escolhe o horário livre na agenda do barbeiro e chega na hora certa.</p></article>
+        <article><span>02</span><h3>Confirmação na hora</h3><p>O horário fica reservado assim que você confirma. Sem ligação, sem espera.</p></article>
+        <article><span>03</span><h3>Tudo pelo site</h3><p>Acompanhe seus próximos horários e cancele com antecedência quando precisar.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <main class="container agenda" id="agendar">
+    <p class="etiqueta">Serviços e agenda</p>
+    <h2 class="serif titulo-grande">Escolha o seu <em>horário.</em></h2>
 
     <div id="aviso-api" class="aviso oculto"></div>
 
     <!-- ========== AGENDAR ========== -->
     <section id="tela-agendar" class="cartao">
       <div class="passos" aria-label="Etapas">
-        <div class="passo" data-passo="1"><b>1. Serviço</b><span id="p1">Escolha</span></div>
-        <div class="passo" data-passo="2"><b>2. Barbeiro</b><span id="p2">—</span></div>
-        <div class="passo" data-passo="3"><b>3. Horário</b><span id="p3">—</span></div>
-        <div class="passo" data-passo="4"><b>4. Confirmar</b><span>—</span></div>
+        <div class="passo" data-passo="1"><b>01 · Serviço</b><span id="p1">Escolha</span></div>
+        <div class="passo" data-passo="2"><b>02 · Barbeiro</b><span id="p2">—</span></div>
+        <div class="passo" data-passo="3"><b>03 · Horário</b><span id="p3">—</span></div>
+        <div class="passo" data-passo="4"><b>04 · Confirmar</b><span>—</span></div>
       </div>
 
       <div id="etapa-1">
-        <h2>Qual serviço?</h2>
+        <h3 class="titulo-etapa serif">Qual serviço?</h3>
         <div id="lista-servicos" class="grade"><p class="carregando">Carregando serviços…</p></div>
       </div>
 
       <div id="etapa-2" class="oculto">
-        <h2>Com quem?</h2>
+        <h3 class="titulo-etapa serif">Com quem?</h3>
         <div id="lista-profissionais" class="grade"></div>
         <div class="acoes"><button class="btn btn-fantasma" data-voltar="1">← Voltar</button></div>
       </div>
 
       <div id="etapa-3" class="oculto">
-        <h2>Quando?</h2>
+        <h3 class="titulo-etapa serif">Quando?</h3>
         <div id="lista-dias" class="dias" role="listbox" aria-label="Dias"></div>
         <div id="lista-horarios"></div>
         <div class="acoes"><button class="btn btn-fantasma" data-voltar="2">← Voltar</button></div>
       </div>
 
       <div id="etapa-4" class="oculto">
-        <h2>Confere aí</h2>
+        <h3 class="titulo-etapa serif">Confira os detalhes</h3>
         <div id="resumo-reserva" class="resumo-reserva"></div>
         <label for="observacao">Alguma observação? (opcional)</label>
-        <textarea id="observacao" maxlength="300" placeholder="Ex.: degradê baixo, barba só alinhar…"></textarea>
+        <textarea id="observacao" maxlength="300" placeholder="Ex.: degradê baixo, barba só alinhar"></textarea>
         <div id="erro-reserva" class="aviso oculto"></div>
         <div class="acoes entre">
           <button class="btn btn-fantasma" data-voltar="3">← Trocar horário</button>
@@ -66,11 +96,11 @@
       </div>
 
       <div id="etapa-ok" class="oculto sucesso">
-        <div class="icone">✂️</div>
-        <h2 class="serif">Horário confirmado!</h2>
+        <div class="selo-ok" aria-hidden="true"></div>
+        <h3 class="serif titulo-ok">Horário <em>confirmado.</em></h3>
         <p id="texto-ok" class="muted"></p>
-        <div class="acoes" style="justify-content:center">
-          <button class="btn" data-ir="meus">Ver meus horários</button>
+        <div class="acoes centro">
+          <button class="btn btn-linha" data-ir="meus">Ver meus horários</button>
           <button class="btn btn-ouro" id="btn-novo">Agendar outro</button>
         </div>
       </div>
@@ -79,7 +109,7 @@
     <!-- ========== MEUS HORÁRIOS ========== -->
     <section id="tela-meus" class="cartao oculto">
       <div class="titulo-secao">
-        <h2>Meus horários</h2>
+        <h3 class="titulo-etapa serif">Meus horários</h3>
         <div class="abas">
           <button class="aba ativa" data-aba="proximos">Próximos</button>
           <button class="aba" data-aba="passados">Histórico</button>
@@ -93,8 +123,8 @@
   <div id="modal-conta" class="modal-fundo oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-conta">
     <div class="cartao modal">
       <div class="titulo-secao">
-        <h2 id="titulo-conta">Entrar</h2>
-        <button class="btn btn-fantasma btn-peq" data-fechar aria-label="Fechar">✕</button>
+        <h2 id="titulo-conta" class="serif">Entrar</h2>
+        <button class="fechar" data-fechar aria-label="Fechar">×</button>
       </div>
       <p class="muted" id="sub-conta">Entre para confirmar seu horário.</p>
       <form id="form-conta" novalidate>
@@ -108,7 +138,7 @@
         <input id="c-email" type="email" autocomplete="email" required>
         <label for="c-senha">Senha</label>
         <input id="c-senha" type="password" autocomplete="current-password" required minlength="8">
-        <p id="dica-senha" class="muted oculto" style="font-size:.85rem;margin:.3rem 0 0">Mínimo 8 caracteres, com letras e números.</p>
+        <p id="dica-senha" class="muted dica oculto">Mínimo 8 caracteres, com letras e números.</p>
         <div id="erro-conta" class="aviso oculto"></div>
         <div class="acoes entre">
           <button type="button" class="btn-link" id="trocar-modo">Não tem conta? Criar agora</button>
@@ -118,16 +148,17 @@
     </div>
   </div>
 
+  <button class="flutuante btn btn-ouro" data-ir="agendar">Agendar <span aria-hidden="true">→</span></button>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <footer class="rodape">
-    Projeto de portfólio por <a href="https://github.com/isaac-andrade07">Isaac Andrade</a> ·
-    <a href="https://github.com/isaac-andrade07/agenda-barbearia">código no GitHub</a> ·
-    <a href="admin.html">área do barbeiro</a>
+    <div class="rodape-marca"><span class="marca-nome">NAVALHA</span><a href="admin.html" class="rodape-link">Área do barbeiro</a></div>
+    <p>Feito por Isaac Raphael</p>
   </footer>
 
   <script src="js/config.js"></script>
   <script src="js/comum.js"></script>
   <script src="js/cliente.js"></script>
+  <script src="js/site.js"></script>
 </body>
 </html>
