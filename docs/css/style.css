@@ -136,9 +136,10 @@ body:not(.site) .topo { position: sticky; }
 .passo.feito { color: var(--texto); }
 .passo.feito b::after { content: " ✓"; color: var(--ouro); }
 
-.grade { display: grid; gap: 1px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); background: var(--linha); border: 1px solid var(--linha); }
+.grade { display: grid; gap: 0; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); border-top: 1px solid var(--linha); border-left: 1px solid var(--linha); }
 .opcao {
   position: relative; text-align: left; padding: 1.6rem 1.5rem; border: none; background: var(--card);
+  border-right: 1px solid var(--linha); border-bottom: 1px solid var(--linha);
   cursor: pointer; transition: background 0.25s; animation: surgir 0.5s ease both;
 }
 .opcao:hover { background: var(--card2); }
@@ -153,7 +154,7 @@ body:not(.site) .topo { position: sticky; }
   font-family: var(--serif); font-size: 1.4rem; border: 1px solid var(--ouro); color: var(--ouro);
 }
 
-.dias { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.6rem; scrollbar-width: thin; scrollbar-color: var(--ouro) transparent; }
+.dias { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.6rem; scrollbar-width: thin; scrollbar-color: rgba(201, 160, 99, 0.45) transparent; }
 .dia {
   flex: 0 0 auto; width: 76px; padding: 0.8rem 0; border: 1px solid var(--linha); background: transparent;
   cursor: pointer; text-align: center; transition: border-color 0.2s, background 0.2s;
