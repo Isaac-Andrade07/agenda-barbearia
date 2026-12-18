@@ -101,7 +101,7 @@
         return '<div class="item"><div class="quando"><strong>' + fmt.hora(a.inicio) + "</strong><small>até " + fmt.hora(a.fim) + "</small></div>" +
           '<div class="info"><strong>' + esc(a.cliente.nome) + "</strong> " + A.selo(a.status) +
           "<small>" + esc(a.servico.nome) + " · " + esc(a.profissional.nome) + " · " + fmt.dinheiro(a.preco_centavos) + tel + "</small>" +
-          (a.observacao ? "<small>📝 " + esc(a.observacao) + "</small>" : "") + "</div>" +
+          (a.observacao ? "<small>Obs.: " + esc(a.observacao) + "</small>" : "") + "</div>" +
           '<div class="acoes-item">' + acoes + "</div></div>";
       }).join("");
     }).catch(function (e) { alvo.innerHTML = '<div class="aviso">' + esc(e.message) + "</div>"; });

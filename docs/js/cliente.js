@@ -50,7 +50,7 @@
     if (!estado.servicos.length) { $("lista-servicos").innerHTML = '<p class="vazio">Nenhum serviço cadastrado ainda.</p>'; return; }
     $("lista-servicos").innerHTML = estado.servicos.map(function (s) {
       return '<button class="opcao' + (estado.servico && estado.servico.id === s.id ? " sel" : "") + '" data-servico="' + s.id + '">' +
-        "<h3>" + esc(s.nome) + '</h3><div class="meta">⏱ ' + fmt.duracao(s.duracao_min) + "</div>" +
+        "<h3>" + esc(s.nome) + '</h3><div class="meta">Duração: ' + fmt.duracao(s.duracao_min) + "</div>" +
         '<div class="preco">' + fmt.dinheiro(s.preco_centavos) + "</div></button>";
     }).join("");
   }
@@ -93,7 +93,7 @@
     Api.get("/disponibilidade", { servico_id: estado.servico.id, profissional_id: estado.prof.id, data: dia })
       .then(function (r) {
         if (estado.dia !== dia) return; // usuário já trocou de dia
-        if (!r.horarios.length) { alvo.innerHTML = '<p class="vazio">Sem horários livres neste dia. Tente outro. 🙂</p>'; return; }
+        if (!r.horarios.length) { alvo.innerHTML = '<p class="vazio">Sem horários livres neste dia. Tente outro.</p>'; return; }
         var grupos = { "Manhã": [], "Tarde": [], "Noite": [] };
         r.horarios.forEach(function (h) {
           var hr = fmt.horaLocal(h);
