@@ -322,7 +322,9 @@ textarea { resize: vertical; min-height: 84px; }
   .diferenciais article, .diferenciais article + article { padding: 1.6rem 0; border-left: 0; border-bottom: 1px solid rgba(18, 22, 20, 0.15); }
   .passos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .passo { font-size: 0.78rem; }
-  .passo b { font-size: 0.58rem; letter-spacing: 0.12em; }
+  .passo b { font-size: 0.56rem; letter-spacing: 0.08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 0.4rem; }
+  .passo.feito b::after { content: ""; }
+  .passo.feito span::before { content: "✓ "; color: var(--ouro); }
   .item { grid-template-columns: auto 1fr; gap: 1rem; }
   .item .acoes-item { grid-column: 1 / -1; justify-content: flex-start; }
   .linha2 { grid-template-columns: 1fr; }
