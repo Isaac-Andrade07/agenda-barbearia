@@ -54,7 +54,7 @@
 
     // Servidores gratuitos "dormem": avisa se a primeira resposta demorar.
     var avisoLento = setTimeout(function () {
-      toast("Acordando o servidor… a primeira resposta pode levar até 1 minuto.");
+      toast("Carregando, aguarde um instante…");
     }, 4000);
 
     return fetch(url, { method: metodo, headers: headers, body: corpo })
