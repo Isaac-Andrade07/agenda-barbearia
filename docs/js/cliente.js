@@ -199,7 +199,7 @@
   function ajustarModo() {
     var reg = modoConta === "registrar";
     $("titulo-conta").textContent = reg ? "Criar conta" : "Entrar";
-    $("sub-conta").textContent = reg ? "Leva 20 segundos. Assim você acompanha e cancela seus horários." : "Bem-vindo de volta!";
+    $("sub-conta").textContent = reg ? "" : "Bem-vindo de volta!";
     $("campos-registro").classList.toggle("oculto", !reg);
     $("dica-senha").classList.toggle("oculto", !reg);
     $("c-senha").autocomplete = reg ? "new-password" : "current-password";
